@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePoint Insurance Brokers | Trusted Coverage Solutions</title>
+  <meta name="description" content="Licensed insurance brokers providing personalized coverage solutions for life, health, property, and business insurance. Get a free consultation today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1D35; --navy-light: #132B4D; --gold: #C9A84C; --gold-light: #E4C76B;
+      --cream: #FAF6EE; --warm-white: #FFFDF8; --text: #2C3E50; --text-light: #6B7C93;
+      --green-accent: #2E8B6E; --radius: 12px;
+      --shadow: 0 4px 24px rgba(11,29,53,0.08); --shadow-lg: 0 12px 48px rgba(11,29,53,0.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--warm-white); line-height: 1.7; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; font-weight: 400; line-height: 1.2; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(11,29,53,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 72px; }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .logo-icon { width: 36px; height: 36px; background: var(--gold); border-radius: 8px; display: grid; place-items: center; font-size: 1.1rem; color: var(--navy); font-weight: 700; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 10px 24px; border-radius: 8px; font-weight: 600 !important; transition: all 0.3s !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; margin: 6px 0; transition: 0.3s; }
+    .hero { min-height: 100vh; display: flex; align-items: center; background: var(--navy); position: relative; overflow: hidden; padding-top: 72px; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(46,139,110,0.06) 0%, transparent 60%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25); color: var(--gold); padding: 8px 16px; border-radius: 100px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 24px; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero h1 { font-size: clamp(2.8rem, 5vw, 4rem); color: #fff; margin-bottom: 24px; }
+    .hero h1 span { color: var(--gold); }
+    .hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.65); max-width: 500px; margin-bottom: 40px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 16px 36px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; text-decoration: none; font-family: inherit; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+    .btn-outline { background: transparent; color: #fff; padding: 16px 36px; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; font-family: inherit; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+    .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; backdrop-filter: blur(8px); transition: transform 0.3s, border-color 0.3s; }
+    .stat-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.3); }
+    .stat-card:nth-child(2) { transform: translateY(24px); }
+    .stat-card:nth-child(3) { transform: translateY(-24px); }
+    .stat-card .number { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 4px; }
+    .stat-card .label { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+    .trust-bar { background: var(--cream); padding: 32px 0; border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .trust-inner { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; opacity: 0.5; font-size: 0.85rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; }
+    .services { padding: 120px 0; }
+    .section-tag { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 16px; }
+    .section-title { font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 16px; }
+    .section-desc { font-size: 1.05rem; color: var(--text-light); max-width: 560px; margin-bottom: 56px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .service-card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; padding: 36px; transition: all 0.4s; position: relative; overflow: hidden; }
+    .service-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), var(--green-accent)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 20px; }
+    .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+    .service-card p { font-size: 0.92rem; color: var(--text-light); }
+    .si-life { background: rgba(201,168,76,0.1); }
+    .si-health { background: rgba(46,139,110,0.1); }
+    .si-property { background: rgba(11,29,53,0.08); }
+    .si-business { background: rgba(178,100,50,0.1); }
+    .si-auto { background: rgba(80,80,180,0.1); }
+    .si-umbrella { background: rgba(150,50,80,0.1); }
+    .why-us { padding: 120px 0; background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+    .why-us::before { content: ''; position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%); }
+    .why-us .section-title { color: #fff; }
+    .why-us .section-desc { color: rgba(255,255,255,0.55); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; position: relative; z-index: 1; }
+    .why-item { padding: 32px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+    .why-num { font-family: 'DM Serif Display', serif; font-size: 3rem; color: rgba(201,168,76,0.25); margin-bottom: 12px; }
+    .why-item h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .why-item p { font-size: 0.9rem; color: rgba(255,255,255,0.5); }
+    .process { padding: 120px 0; }
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 32px; margin-top: 56px; }
+    .step { text-align: center; padding: 32px 24px; }
+    .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: var(--navy); display: inline-grid; place-items: center; font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 20px; }
+    .step h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .step p { font-size: 0.88rem; color: var(--text-light); }
+    .testimonials { padding: 120px 0; background: var(--cream); }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .test-card { background: #fff; border-radius: 16px; padding: 36px; border: 1px solid rgba(0,0,0,0.05); position: relative; }
+    .test-card::before { content: '"'; font-family: 'DM Serif Display', serif; font-size: 5rem; color: var(--gold); opacity: 0.2; position: absolute; top: 12px; right: 24px; line-height: 1; }
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .test-card p { font-size: 0.95rem; color: var(--text-light); margin-bottom: 20px; font-style: italic; }
+    .test-author { font-weight: 700; font-size: 0.9rem; }
+    .test-role { font-size: 0.82rem; color: var(--text-light); }
+    .contact { padding: 120px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact h2 { font-size: clamp(2rem,3vw,2.6rem); margin-bottom: 20px; }
+    .contact-desc { color: var(--text-light); margin-bottom: 32px; }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; align-items: center; gap: 14px; }
+    .contact-item-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(201,168,76,0.1); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item span { font-size: 0.95rem; }
+    .contact-form { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 16px; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 10px; font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s; background: var(--warm-white); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; padding: 16px; background: var(--navy); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.3s; }
+    .form-submit:hover { background: var(--navy-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+    footer { background: var(--navy); color: rgba(255,255,255,0.5); padding: 64px 0 32px; border-top: 1px solid rgba(201,168,76,0.15); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand p { font-size: 0.9rem; margin-top: 12px; max-width: 300px; }
+    footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+    footer ul a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 0.82rem; flex-wrap: wrap; gap: 12px; }
+    .disclaimer { max-width: 1200px; margin: 0 auto; padding: 24px 24px 0; font-size: 0.75rem; color: rgba(255,255,255,0.3); line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 24px; padding-top: 20px; }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .hero-desc { margin: 0 auto 40px; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { max-width: 400px; margin: 0 auto; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stat-card:nth-child(2), .stat-card:nth-child(3) { transform: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy); padding: 24px; gap: 20px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+      .hero { min-height: auto; padding: 120px 0 80px; }
+      .hero-visual { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .services, .why-us, .process, .testimonials, .contact { padding: 80px 0; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo"><div class="logo-icon">SP</div>SecurePoint</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">Licensed &amp; Trusted Brokers</div>
+        <h1>Insurance That <span>Actually Protects</span> What Matters</h1>
+        <p class="hero-desc">We compare policies from top-rated carriers to find the coverage that fits your life — not the other way around. Independent advice, zero pressure.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Get Your Free Quote</a>
+          <a href="#services" class="btn-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="stat-card"><div class="number">15+</div><div class="label">Years of Experience</div></div>
+        <div class="stat-card"><div class="number">30+</div><div class="label">Carrier Partners</div></div>
+        <div class="stat-card"><div class="number">98%</div><div class="label">Client Retention</div></div>
+        <div class="stat-card"><div class="number">5K+</div><div class="label">Policies Placed</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="trust-bar"><div class="trust-inner">
+  <span>✦ Licensed in All 50 States</span><span>✦ A+ Rated Carrier Partners</span><span>✦ Independent &amp; Unbiased</span><span>✦ Claims Advocacy Included</span>
+</div></div>
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-tag">What We Cover</div>
+    <h2 class="section-title fade-up">Comprehensive Protection<br>for Every Chapter of Life</h2>
+    <p class="section-desc fade-up">As independent brokers, we shop dozens of carriers to find the best policy at the right price — tailored to your unique situation.</p>
+    <div class="services-grid">
+      <div class="service-card fade-up"><div class="service-icon si-life">🛡️</div><h3>Life Insurance</h3><p>Term, whole, and universal life policies to protect your family's financial future and provide lasting peace of mind.</p></div>
+      <div class="service-card fade-up"><div class="service-icon si-health">💚</div><h3>Health Insurance</h3><p>Individual, family, and group health plans. We navigate the complexity so you get the coverage you need at a price that works.</p></div>
+      <div class="service-card fade-up"><div class="service-icon si-property">🏠</div><h3>Home &amp; Property</h3><p>Homeowners, renters, and landlord insurance. Protect your biggest investment from the unexpected.</p></div>
+      <div class="service-card fade-up"><div class="service-icon si-business">💼</div><h3>Business Insurance</h3><p>General liability, professional liability, workers' comp, and BOP packages to keep your business covered.</p></div>
+      <div class="service-card fade-up"><div class="service-icon si-auto">🚗</div><h3>Auto Insurance</h3><p>Personal and commercial auto coverage. We compare rates from multiple carriers to save you money without cutting corners.</p></div>
+      <div class="service-card fade-up"><div class="service-icon si-umbrella">☂️</div><h3>Umbrella &amp; Specialty</h3><p>Excess liability, flood, earthquake, and specialty lines for those who want an extra layer of protection.</p></div>
+    </div>
+  </div>
+</section>
+<section class="why-us" id="why-us">
+  <div class="container">
+    <div class="section-tag">The SecurePoint Difference</div>
+    <h2 class="section-title fade-up">Why Clients Choose Us<br>Year After Year</h2>
+    <p class="section-desc fade-up">We're not tied to a single carrier. That means our only loyalty is to you.</p>
+    <div class="why-grid">
+      <div class="why-item fade-up"><div class="why-num">01</div><h3>Truly Independent</h3><p>We represent you, not the carriers. Our recommendations are always in your best interest — we compare options so you don't have to.</p></div>
+      <div class="why-item fade-up"><div class="why-num">02</div><h3>Claims Advocacy</h3><p>When you need to file a claim, we fight for you. Our team manages the process end-to-end to ensure fair and fast resolution.</p></div>
+      <div class="why-item fade-up"><div class="why-num">03</div><h3>Annual Reviews</h3><p>Life changes — your coverage should too. We review your policies every year to keep your protection aligned with your situation.</p></div>
+      <div class="why-item fade-up"><div class="why-num">04</div><h3>Expert Guidance</h3><p>Licensed professionals with deep industry knowledge ready to answer your questions and demystify the fine print.</p></div>
+    </div>
+  </div>
+</section>
+<section class="process" id="process">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title fade-up">From Quote to Coverage<br>in Four Simple Steps</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step fade-up"><div class="step-num">1</div><h3>Tell Us Your Needs</h3><p>Fill out our quick form or give us a call. We'll learn about your situation and coverage goals.</p></div>
+      <div class="step fade-up"><div class="step-num">2</div><h3>We Shop the Market</h3><p>We compare quotes from 30+ top-rated carriers to find the best options for you.</p></div>
+      <div class="step fade-up"><div class="step-num">3</div><h3>Review &amp; Choose</h3><p>We present clear side-by-side comparisons with our honest recommendations. You decide.</p></div>
+      <div class="step fade-up"><div class="step-num">4</div><h3>Stay Protected</h3><p>We handle the paperwork and remain your advocate for claims, renewals, and life changes.</p></div>
+    </div>
+  </div>
+</section>
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">Client Stories</div>
+      <h2 class="section-title fade-up">Trusted by Thousands<br>of Individuals &amp; Businesses</h2>
+    </div>
+    <div class="test-grid" style="margin-top:56px;">
+      <div class="test-card fade-up"><div class="stars">★★★★★</div><p>They saved us over 30% on our business insurance by shopping multiple carriers. The process was incredibly smooth — we had new coverage within a week.</p><div class="test-author">Sarah M.</div><div class="test-role">Small Business Owner</div></div>
+      <div class="test-card fade-up"><div class="stars">★★★★★</div><p>When a pipe burst in our home, they handled the entire claims process. We got a fair settlement fast and never felt like we were on our own.</p><div class="test-author">David &amp; Rachel K.</div><div class="test-role">Homeowners</div></div>
+      <div class="test-card fade-up"><div class="stars">★★★★★</div><p>Finally, an insurance broker who explains things in plain language. They found us better coverage for less than we were paying before. Highly recommend.</p><div class="test-author">Michael T.</div><div class="test-role">Family Coverage</div></div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="fade-up">Let's Find the Right<br>Coverage for You</h2>
+        <p class="contact-desc fade-up">Request a no-obligation quote and one of our licensed brokers will get back to you within one business day.</p>
+        <div class="contact-info fade-up">
+          <div class="contact-item"><div class="contact-item-icon">📞</div><span>(555) 000-0000</span></div>
+          <div class="contact-item"><div class="contact-item-icon">✉️</div><span>info@securepointbrokers.com</span></div>
+          <div class="contact-item"><div class="contact-item-icon">📍</div><span>123 Main Street, Suite 200<br>Your City, ST 00000</span></div>
+          <div class="contact-item"><div class="contact-item-icon">🕐</div><span>Mon–Fri: 9AM – 6PM<br>Sat: 10AM – 2PM</span></div>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-row">
+          <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="John"></div>
+          <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Doe"></div>
+        </div>
+        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="john@example.com"></div>
+        <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="(555) 000-0000"></div>
+        <div class="form-group"><label for="insurance">Type of Insurance</label><select id="insurance"><option value="">Select coverage type...</option><option>Life Insurance</option><option>Health Insurance</option><option>Home &amp; Property</option><option>Business Insurance</option><option>Auto Insurance</option><option>Umbrella / Specialty</option><option>Other / Not Sure</option></select></div>
+        <div class="form-group"><label for="message">Tell Us About Your Needs</label><textarea id="message" placeholder="Briefly describe what you're looking for..."></textarea></div>
+        <button class="form-submit" onclick="handleSubmit()">Request Free Quote →</button>
+        <p id="formMsg" style="text-align:center;margin-top:12px;font-size:0.88rem;color:var(--green-accent);display:none;">✓ Thank you! We'll be in touch within 1 business day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="#" class="logo" style="margin-bottom:8px;"><div class="logo-icon">SP</div>SecurePoint</a><p>Independent insurance brokers committed to finding you the best coverage at the right price. Your trust is our business.</p></div>
+      <div><h4>Coverage</h4><ul><li><a href="#services">Life Insurance</a></li><li><a href="#services">Health Insurance</a></li><li><a href="#services">Home &amp; Property</a></li><li><a href="#services">Business Insurance</a></li><li><a href="#services">Auto Insurance</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#why-us">About Us</a></li><li><a href="#process">How It Works</a></li><li><a href="#testimonials">Client Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#">Insurance 101</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 SecurePoint Insurance Brokers. All rights reserved.</span><span>Licensed Insurance Broker</span></div>
+    <div class="disclaimer">SecurePoint Insurance Brokers acts as an independent insurance intermediary. We do not underwrite insurance policies. Coverage is subject to the terms, conditions, and exclusions of each individual policy. Insurance products are offered through licensed carriers. Not all products are available in all states. This website is for informational purposes only and does not constitute a contract or guarantee of coverage.</div>
+  </div>
+</footer>
+<script>
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => { document.getElementById('navLinks').classList.remove('open'); }); });
+function handleSubmit() { const fields = ['fname','lname','email','phone','insurance']; const allFilled = fields.every(id => document.getElementById(id).value.trim()); if (allFilled) { document.getElementById('formMsg').style.display = 'block'; fields.forEach(id => document.getElementById(id).value = ''); document.getElementById('message').value = ''; } else { alert('Please fill in all required fields.'); } }
+window.addEventListener('scroll', () => { const nav = document.querySelector('nav'); nav.style.background = window.scrollY > 50 ? 'rgba(11,29,53,0.98)' : 'rgba(11,29,53,0.95)'; });
+</script>
+</body>
+</html>
